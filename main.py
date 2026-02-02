@@ -35,8 +35,8 @@ SUPABASE = create_client(
 DATASET = get_dataset()
 
 
-UMS_EMAIL = "glucose048@gmail.com"
-UMS_PASSWORD = "Vinaygajula@1234"
+UMS_EMAIL = os.getenv("MIAMI_EMAIL")
+UMS_PASSWORD = os.getenv(f"MIAMI_PASSWORD")
 
 LOGIN_URL = "https://www2.miamidadeclerk.gov/Usermanagementservices/?hs=ocsb"
 OCS_URL = "https://www2.miamidadeclerk.gov/ocs/"
