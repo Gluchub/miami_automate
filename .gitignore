@@ -1,0 +1,10 @@
+/venv
+/windows
+/__pycache__
+/history_googlesheets
+/ai-captcha-bypass
+
+.env
+/storage_account.json
+/miami_cookies.json
+
