@@ -3,18 +3,77 @@ Opening UMS Login...
 Waiting login redirect...
 Opening OCS page after login...
  Login + OCS load successful
-Scraping: 2025-010198-CA-01
- Updated: 2025-010198-CA-01
-Scraping: 2023-021614-CA-01
- Updated: 2023-021614-CA-01
-Scraping: 2024-008519-CA-01
+Scraping: 2026-006491-CA-01
+{'status': 'OPEN', 'docketDate': '04/03/2026', 'docketDescriptionLatest': 'Book/Page : N/A, Event Type : Event, Docket Entry: Receipt:, DIN: 30', 'additionalText': 'Receipt#:3150072             Amt Paid:$60.00\nName:COLLINS, SARA BETH\nMCCALLA RAYMER PIERCE, LLC 225 E ROBINSON ST SUITE\nORLANDO FL 32801-4326\nComment:\nAllocation Code\t\tQuantity\tUnit\tAmount\n3139-Summons Issue Fee\t  1\t  $10.00\t  $10.00\n3139-Summons Issue Fee\t  1\t  $10.00\t  $10.00\n3139-Summons Issue Fee\t  1\t  $10.00\t  $10.00\n3139-Summons Issue Fee\t  1\t  $10.00\t  $10.00\n3139-Summons Issue Fee\t  1\t  $10.00\t  $10.00\n3139-Summons Issue Fee\t  1\t  $10.00\t  $10.00\nTender Type:eFilings           Tender Amt:$60.00\nReceipt Date:04/03/2026\nRegister#:315           Cashier:EFilingUser\nEFiling #:245029244'}
+ Updated: 2026-006491-CA-01
+Scraping: 2025-019666-CA-01
+{'status': 'OPEN', 'docketDate': '02/17/2026', 'docketDescriptionLatest': 'Book/Page : N/A, Event Type : Event, Docket Entry: Notice of Unavailability/absence, DIN: 47', 'additionalText': ''}
+ Updated: 2025-019666-CA-01
+Scraping: 2025-022330-CA-01
+{'status': 'OPEN', 'docketDate': '01/10/2026', 'docketDescriptionLatest': 'Book/Page : N/A, Event Type : Event, Docket Entry: Order Setting CM Deadline, DIN: 47', 'additionalText': ''}
+ Updated: 2025-022330-CA-01
+Scraping: 2026-006274-CA-01
+{'status': 'OPEN', 'docketDate': '04/01/2026', 'docketDescriptionLatest': 'Book/Page : N/A, Event Type : Event, Docket Entry: Electronic Summons Email Notification Sent, DIN: 15', 'additionalText': 'Melissa Konick'}
+ Updated: 2026-006274-CA-01
+Scraping: 2026-003167-CA-01
+{'status': 'OPEN', 'docketDate': '06/10/2026', 'docketDescriptionLatest': 'Book/Page : N/A, Event Type : Hearing, Docket Entry: Motion Calendar, DIN: ', 'additionalText': 'MOTION FOR FINAL SUMMARY JUDGMENT OF FORECLOSURE'}
+ Updated: 2026-003167-CA-01
+Scraping: 2025-018253-CA-01
+{'status': 'OPEN', 'docketDate': '04/08/2026', 'docketDescriptionLatest': 'Book/Page : N/A, Event Type : Event, Docket Entry: Publication Rejection Letter, DIN: 57', 'additionalText': "Pursuant to the Clerk's procedures, the name listed in the Notice of Action doesn't match the Complaint."}
+ Updated: 2025-018253-CA-01
+Scraping: 2023-016050-CA-01
+{'status': 'CLOSED', 'docketDate': '10/10/2023', 'docketDescriptionLatest': 'Book/Page : N/A, Event Type : Event, Docket Entry: Final Disposition Document, DIN: 40', 'additionalText': ''}
+ Updated: 2023-016050-CA-01
+Scraping: 2026-006586-CA-01
+{'status': 'OPEN', 'docketDate': '04/06/2026', 'docketDescriptionLatest': 'Book/Page : N/A, Event Type : Event, Docket Entry: Electronic Summons Email Notification Sent, DIN: 20', 'additionalText': 'Melissa Konick'}
+ Updated: 2026-006586-CA-01
+Scraping: 2023-017410-CA-01
+{'status': 'CLOSED', 'docketDate': '07/14/2023', 'docketDescriptionLatest': 'Book/Page : N/A, Event Type : Judgment, Docket Entry: Voluntary Dismissal, DIN: 28', 'additionalText': ''}
+ Updated: 2023-017410-CA-01
+Scraping: 2024-015265-CA-01
+{'status': 'CLOSED', 'docketDate': '02/05/2025', 'docketDescriptionLatest': 'Book/Page : N/A, Event Type : Judgment, Docket Entry: Order of Dismissal, DIN: 65', 'additionalText': ''}
+ Updated: 2024-015265-CA-01
+Scraping: 2025-005632-CA-01
+{'status': 'CLOSED', 'docketDate': '01/16/2026', 'docketDescriptionLatest': 'Book/Page : 35123/4456, Event Type : Event, Docket Entry: Suggestion of Bankruptcy, DIN: 53', 'additionalText': 'BKC: 26-10506'}
+ Updated: 2025-005632-CA-01
+Scraping: 2024-010926-CA-01
+{'status': 'PJREPACT', 'docketDate': '03/19/2026', 'docketDescriptionLatest': 'Book/Page : N/A, Event Type : Event, Docket Entry: Mortgage Collection Fee, DIN: 94', 'additionalText': 'RESET FEE'}
+ Updated: 2024-010926-CA-01
+Scraping: 2025-000495-CA-01
+{'status': 'REOPEN', 'docketDate': '10/15/2025', 'docketDescriptionLatest': 'Book/Page : N/A, Event Type : Event, Docket Entry: Order Setting Non-Jury Trial, DIN: 106', 'additionalText': 'CALL OF THE CALENDAR ON NOVEMBER 20, 2025 @ 1:30 PM'}
+ Updated: 2025-000495-CA-01
+Scraping: 2024-018142-CA-01
+{'status': 'CLOSED', 'docketDate': '01/06/2026', 'docketDescriptionLatest': 'Book/Page : N/A, Event Type : Judgment, Docket Entry: Voluntary Dismissal, DIN: 46', 'additionalText': 'WITHOUT PREJUDICE'}
+ Updated: 2024-018142-CA-01
+Scraping: 2023-022714-CA-01
+{'status': 'CLOSED', 'docketDate': '10/04/2023', 'docketDescriptionLatest': 'Book/Page : N/A, Event Type : Judgment, Docket Entry: Voluntary Dismissal, DIN: 21', 'additionalText': ''}
+ Updated: 2023-022714-CA-01
+Scraping: 2025-023136-CA-01
+{'status': 'OPEN', 'docketDate': '01/20/2026', 'docketDescriptionLatest': 'Book/Page : N/A, Event Type : Event, Docket Entry: Order Setting CM Deadline, DIN: 33', 'additionalText': ''}
+ Updated: 2025-023136-CA-01
+Scraping: 2024-020863-CA-01
+{'status': 'CLOSED', 'docketDate': '06/18/2025', 'docketDescriptionLatest': 'Book/Page : N/A, Event Type : Judgment, Docket Entry: Voluntary Dismissal, DIN: 37', 'additionalText': 'WITHOUT PREJUDICE'}
+ Updated: 2024-020863-CA-01
+Scraping: 2024-003770-CC-21
+{'status': 'CLOSED', 'docketDate': '12/29/2025', 'docketDescriptionLatest': 'Book/Page : 35095/4246, Event Type : Event, Docket Entry: Suggestion of Bankruptcy, DIN: 14', 'additionalText': ''}
+ Updated: 2024-003770-CC-21
+Scraping: 2026-002632-CA-01
+{'status': 'OPEN', 'docketDate': '05/13/2026', 'docketDescriptionLatest': 'Book/Page : N/A, Event Type : Hearing, Docket Entry: Motion Calendar, DIN: ', 'additionalText': 'Defendant s MOTION FOR EXTENSION OF TIME TO COMPLY WITH DEADLINES'}
+ Updated: 2026-002632-CA-01
+Scraping: 2023-025044-CA-01
+{'status': 'PJREPACT', 'docketDate': '04/08/2026', 'docketDescriptionLatest': 'Book/Page : N/A, Event Type : Hearing, Docket Entry: Motion Calendar, DIN: ', 'additionalText': 'Defendant Ahmed Elfeki s Motion to Compel Compliance with Court Order, to Enter an Award of Sanctions, and for an Order to Show Cause.'}
+ Updated: 2023-025044-CA-01
+Scraping: 2022-023888-CA-01
+{'status': 'CLOSED', 'docketDate': '03/03/2026', 'docketDescriptionLatest': 'Book/Page : N/A, Event Type : Event, Docket Entry: Certificate of Mailing, DIN: 158', 'additionalText': ''}
+ Updated: 2022-023888-CA-01
+Scraping: 2025-010123-CA-01
 Traceback (most recent call last):
-  File "D:\miami_automate\main.py", line 237, in <module>
+  File "D:\miami_automate\main.py", line 287, in <module>
     docket = safe_scrape(year, seq, code, location)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "D:\miami_automate\main.py", line 195, in safe_scrape
+  File "D:\miami_automate\main.py", line 234, in safe_scrape
     result = scrape_case(case_year_value, case_seq_value, case_code_value, case_code_location)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "D:\miami_automate\main.py", line 113, in scrape_case
-    time.sleep(2)
+  File "D:\miami_automate\main.py", line 138, in scrape_case
+    time.sleep(6)
 KeyboardInterrupt

@@ -8,6 +8,7 @@ from supabase import create_client
 import os
 from dotenv import load_dotenv
 import sys
+from bs4 import BeautifulSoup
 load_dotenv()
 
 def get_dataset():
@@ -161,17 +162,55 @@ def scrape_case(case_year_value, case_seq_value, case_code_value, case_location_
 
         fields = ["DIN", "Date", "Book/Page", "Event Type", "Docket Entry", "Comments"]
 
-        docket_data = {}
+        # docket_data = {}
 
-        for field in fields:
-            try:
-                elem = wait.until(
-                    EC.presence_of_element_located((By.XPATH, f"//p[@data-id='{field}']"))
-                )
-                docket_data[field] = elem.text.strip()
-            except:
-                docket_data[field] = None
+        # for field in fields:
+        #     try:
+        #         elem = wait.until(
+        #             EC.presence_of_element_located((By.XPATH, f"//p[@data-id='{field}']"))
+        #         )
+        #         docket_data[field] = elem.text.strip()
+        #     except:
+        #         docket_data[field] = None
 
+
+        complete_block= WebDriverWait(driver, 20).until(
+            EC.presence_of_all_elements_located(
+                (By.CSS_SELECTOR, "div.TabSearchOuterContainer")
+            )
+        )
+        
+
+        for i, complete_bloc in enumerate(complete_block):
+
+            if i==3:
+                final_html_extracted= str(complete_bloc.get_attribute("outerHTML"))
+                soup = BeautifulSoup(final_html_extracted, "html.parser")
+
+                cards = soup.select("div.NonClickableTitleSearchTab, div.TitleSearchTab")
+
+                first_docket = None
+
+                for card in cards:
+                    if card.select_one('p[data-id="Docket Entry"]'):
+                        first_docket = card
+                        break
+
+                def get_field(card, name):
+                    el = card.select_one(f'p[data-id="{name}"]')
+                    return el.get_text(strip=True) if el else ""
+
+                if first_docket:
+                    docket_data = {
+                        "DIN": get_field(first_docket, "DIN"),
+                        "Date": get_field(first_docket, "Date"),
+                        "Book/Page": get_field(first_docket, "Book/Page"),
+                        "Event Type": get_field(first_docket, "Event Type"),
+                        "Docket Entry": get_field(first_docket, "Docket Entry"),
+                        "Comments": get_field(first_docket, "Comments"),
+                    }
+
+                    
         docket_date = docket_data.get("Date")
 
         docket_description = f"""Book/Page : {docket_data.get("Book/Page")}, Event Type : {docket_data.get('Event Type')}, Docket Entry: {docket_data.get('Docket Entry')}, DIN: {docket_data.get('DIN')}"""
@@ -208,6 +247,17 @@ def safe_date(value):
         return None
     return value
 
+def mark_automation_completed():
+    try:
+        SUPABASE.table("automationv2").insert({
+            "miamiupdate": True
+        }).execute()
+
+        print("Automation row inserted successfully", flush=True)
+
+    except Exception as e:
+        print(f"Failed to insert automation row: {e}", flush=True)
+
 
 # ---------------- MAIN ----------------
 if __name__ == '__main__':
@@ -226,7 +276,7 @@ if __name__ == '__main__':
         #     continue
 
         case_number = r["caseNo"]
-
+        #case_number = "2025-006590-CA-01" 
         try:
             year, seq, code, location = case_number.split("-")
         except:
@@ -249,7 +299,14 @@ if __name__ == '__main__':
             "docketDescriptionLatest": docket["docket_description"],
             "additionalText": docket["additional_text"]
         }).eq("caseNo", case_number).execute()
-
+        
+        print({
+            "status": docket["status"],
+            "docketDate": safe_date(docket["docket_date"]),
+            "docketDescriptionLatest": docket["docket_description"],
+            "additionalText": docket["additional_text"]
+        })
         print(" Updated:", case_number)
 
     print("Finished all rows. Chrome still open.")
+    mark_automation_completed()

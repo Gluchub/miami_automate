@@ -44,6 +44,19 @@ SUPABASE = create_client(
 # ----------------------------------------
 
 
+def mark_automation_completed():
+    try:
+        SUPABASE.table("automationv2").insert({
+            "rpistatus": True,
+            "dashboardstatus": False
+        }).execute()
+
+        print("Automation row inserted successfully", flush=True)
+
+    except Exception as e:
+        print(f"Failed to insert automation row: {e}", flush=True)
+
+
 # ---------------- REIFAX LOGIN ----------------
 def login_to_refax(url, email, password, headless=False):
     options = Options()
@@ -83,7 +96,7 @@ def login_to_refax(url, email, password, headless=False):
 
         # 4. Wait for dashboard grid after login
         print("Waiting for dashboard grid to load...")
-        time.sleep(195)
+        time.sleep(19)
         # 2️⃣ Grid must exist (ExtJS injects it hidden first)
         wait.until(
             EC.presence_of_element_located(
@@ -239,6 +252,39 @@ def login_to_refax(url, email, password, headless=False):
 
 
 # ---------------- API EXTRACTION ----------------
+# def extract_data(session, token, county):
+#     payload = {
+#         "_dc": int(time.time() * 1000),
+#         "page": 1,
+#         "start": 0,
+#         "limit": 250,
+#         "filter": json.dumps([
+#             {"property": "geo.state", "value": "Florida"},
+#             {"property": "geo.county", "value": county},
+#             {"property": "searchType", "value": "PR"},
+#             {"property": "geo.type.code", "value": "01"},
+#             {"property": "marketvalue.pendes", "value": "P"},
+#             {"property": "marketvalue.probate", "value": "N"},
+#             {"property": "marketvalue.lifeestate", "value": "N"},
+#             {"property": "psummary.forSale", "value": "N"},
+#             {"operator": "<=", "property": "marketvalue.marketvalue", "value": 450000},
+#             {"operator": "<=", "property": "marketvalue.debttv", "value": 30},
+#             {"operator": ">=", "property": "pendes.filedate", "value": "2022-01-01"},
+#             {"operator": ">=", "property": "mortgage.mtg_amount", "value": 1000}
+#         ])
+#     }
+
+#     headers = {
+#         "Authorization": token,
+#         "X-Requested-With": "XMLHttpRequest",
+#         "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+#         "Accept": "application/json"
+#     }
+
+#     res = session.post("https://api.reifax.com/properties/search", headers=headers, data=payload)
+#     print(f"API STATUS {county}: {res.status_code}")
+#     return res.json()
+
 def extract_data(session, token, county):
     payload = {
         "_dc": int(time.time() * 1000),
@@ -268,7 +314,7 @@ def extract_data(session, token, county):
         "Accept": "application/json"
     }
 
-    res = session.post("https://api.reifax.com/properties/search", headers=headers, data=payload)
+    res = session.post("https://dev2api.reifax.com/properties/search", headers=headers, data=payload)
     print(f"API STATUS {county}: {res.status_code}")
     return res.json()
 
@@ -324,7 +370,7 @@ def upsert_records(data, table):
 
         row = {
             "caseNo": case_no,
-            "status": None,
+            "status": "NEW",
             "evaluation": False,
             "address": geo.get("address"),
             "city": geo.get("city"),
@@ -394,7 +440,17 @@ if __name__ == "__main__":
     # 🚀 Fetch & upsert data
     if DATASET == "BROWARD":
         data = extract_data(session, token, "Broward")
+
         upsert_records(data, "broward_data")
+        SUPABASE.table("automationv2").insert({
+            "browardnew": True
+        }).execute()
     else:
         data = extract_data(session, token, "Miami-Dade")
         upsert_records(data, "miami_data")
+        SUPABASE.table("automationv2").insert({
+            "miaminew": True
+        }).execute()
+
+    # we have removed this because currently we are updating the status in the automationv2 table itself
+    #mark_automation_completed()
